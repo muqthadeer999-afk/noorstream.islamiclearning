@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoorStream — Sacred & Spiritual Video Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            sand: '#F5EFE6',
+            emeraldDeep: '#083B2E',
+            emeraldMid: '#0F5240',
+            goldAccent: '#C8963E',
+            goldLight: '#F3E5AB',
+            charcoal: '#1C2421',
+            mutedText: '#5C6B66'
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom CSS for Sacred Geometric Pattern, Scrollbars, and Video Controls */
+    body {
+      background-color: #FDFBF7;
+      color: #1C2421;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Subtle Sacred Geometric Background Pattern */
+    .sacred-pattern {
+      background-image: radial-gradient(#C8963E 0.75px, transparent 0.75px), radial-gradient(#083B2E 0.75px, #FDFBF7 0.75px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      opacity: 0.045;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5B9A5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8963E;
+    }
+
+    /* Custom Range Scrubber */
+    input[type="range"].video-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.25);
+      height: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    input[type="range"].video-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #C8963E;
+      border: 2px solid #FDFBF7;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].video-scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* Smooth Card Hover */
+    .video-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Hide scrollbar for category bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-goldAccent/20 selection:text-emeraldDeep">
+  <!-- Background Texture -->
+  <div class="fixed inset-0 sacred-pattern pointer-events-none z-0"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-emeraldDeep/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-emeraldDeep flex items-center justify-center text-goldAccent shadow-sm group-hover:bg-emeraldMid transition">
+          <!-- Sacred Lantern / Arch SVG Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.5 6H9.5L12 2Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 9C7 6.8 9.2 6 12 6C14.8 6 17 6.8 17 9V17C17 18.6569 15.6569 20 14 20H10C8.34315 20 7 18.6569 7 17V9Z" />
+            <circle cx="12" cy="13" r="2" fill="currentColor" />
+            <path stroke-linecap="round" d="M9 22H15" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-tight text-emeraldDeep block leading-none">NoorStream</span>
+          <span class="text-[11px] uppercase tracking-widest text-goldAccent font-semibold">Sacred Media Sanctuary</span>
+        </div>
+      </a>
+
+      <!-- Search Input -->
+      <div class="flex-1 max-w-xl hidden md:block">
+        <div class="relative">
+          <input 
+            id="searchInput"
+            type="text" 
+            placeholder="Search sermons, scriptures, nasheeds, hymns, or speakers..." 
+            class="w-full bg-sand/70 border border-emeraldDeep/15 rounded-full pl-11 pr-4 py-2.5 text-sm text-charcoal placeholder-mutedText focus:outline-none focus:border-goldAccent focus:bg-white transition"
+          />
+          <svg class="w-4 h-4 text-mutedText absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button 
+          onclick="toggleSavedView()" 
+          id="savedFilterBtn"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-emeraldDeep bg-sand/80 hover:bg-sand border border-emeraldDeep/10 transition"
+          title="Saved Videos"
+        >
+          <svg class="w-4 h-4 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="text-xs bg-emeraldDeep text-ivory px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+
+        <button 
+          onclick="openUploadModal()" 
+          class="flex items-center gap-2 bg-emeraldDeep hover:bg-emeraldMid text-ivory font-medium text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-sm hover:shadow transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Upload Video</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="px-4 pb-3 md:hidden">
+      <div class="relative">
+        <input 
+          id="mobileSearchInput"
+          type="text" 
+          placeholder="Search teachings, prayers, hymns..." 
+          class="w-full bg-sand/70 border border-emeraldDeep/15 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-goldAccent focus:bg-white"
+        />
+        <svg class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Spiritual Welcome Banner -->
+    <section id="heroBanner" class="mb-7 rounded-2xl bg-gradient-to-r from-emeraldDeep via-emeraldMid to-emeraldDeep text-ivory p-6 sm:p-8 shadow-md relative overflow-hidden">
+      <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none flex items-center justify-center">
+        <svg class="w-64 h-64 text-goldLight" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1">
+          <polygon points="50,5 63,37 95,50 63,63 50,95 37,63 5,50 37,37" />
+          <circle cx="50" cy="50" r="28" />
+          <circle cx="50" cy="50" r="14" />
+        </svg>
+      </div>
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-goldLight bg-white/10 px-3 py-1 rounded-full mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldAccent"></span>
+          Distraction-Free Spiritual Space
+        </span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-2">
+          Share & Reflect on Sacred Teachings, Sermons, and Devotional Recitations
+        </h1>
+        <p class="text-ivory/80 text-sm sm:text-base mb-5 leading-relaxed">
+          Upload recordings from your congregation, study circle, or personal reflections. Built with reverence, clarity, and peaceful focus.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openUploadModal()" class="bg-goldAccent hover:bg-amber-500 text-emeraldDeep font-semibold text-sm px-5 py-2.5 rounded-full transition shadow-sm">
+            + Share a Recording
+          </button>
+          <button onclick="playFeatured()" class="bg-white/10 hover:bg-white/20 text-ivory text-sm font-medium px-5 py-2.5 rounded-full border border-white/15 transition">
+            Watch Featured Reflection
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Theater Video Player Section (Hidden until a video is selected) -->
+    <section id="playerSection" class="hidden mb-10 transition-all">
+      <div class="bg-white rounded-2xl border border-emeraldDeep/10 shadow-lg overflow-hidden">
+        <!-- Theater Top Bar -->
+        <div class="bg-emeraldDeep text-ivory px-5 py-2.5 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-goldAccent animate-pulse"></span>
+            <span class="uppercase tracking-wider font-semibold text-goldLight">Now Watching in Sanctuary Mode</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="toggleTheaterWidth()" id="theaterToggleBtn" class="hover:text-goldLight transition underline">
+              Expand Theater
+            </button>
+            <button onclick="closePlayer()" class="hover:text-goldLight transition font-semibold">
+              ✕ Close Player
+            </button>
+          </div>
+        </div>
+
+        <div id="playerLayoutGrid" class="grid grid-cols-1 lg:grid-cols-3">
+          <!-- Left: Custom HTML5 Video Player & Details -->
+          <div id="playerPrimaryCol" class="lg:col-span-2 border-b lg:border-b-0 lg:border-r border-emeraldDeep/10">
+            <!-- Video Container -->
+            <div class="relative bg-black aspect-video group select-none" id="videoContainer">
+              <video 
+                id="mainVideo" 
+                class="w-full h-full object-contain"
+                playsinline
+                preload="metadata"
+              ></video>
+
+              <!-- Center Play Overlay Button -->
+              <button 
+                id="centerPlayBtn"
+                onclick="togglePlayPause()"
+                class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-emeraldDeep/85 hover:bg-emeraldDeep text-goldAccent flex items-center justify-center shadow-xl border border-goldAccent/40 transition transform hover:scale-105"
+              >
+                <svg id="centerPlayIcon" class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </button>
+
+              <!-- Custom Bottom Controls Bar -->
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pt-8 pb-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
+                <!-- Scrubber -->
+                <input 
+                  id="videoScrubber" 
+                  type="range" 
+                  min="0" 
+                  max="100" 
+                  value="0" 
+                  step="0.1"
+                  class="video-scrubber w-full mb-2.5"
+                />
+
+                <div class="flex items-center justify-between text-white text-xs sm:text-sm">
+                  <div class="flex items-center gap-3 sm:gap-4">
+                    <button onclick="togglePlayPause()" class="hover:text-goldAccent transition" title="Play/Pause">
+                      <svg id="barPlayIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </button>
+
+                    <button onclick="skipSeconds(-10)" class="hover:text-goldAccent transition text-xs font-medium" title="Rewind 10s">
+                      -10s
+                    </button>
+                    <button onclick="skipSeconds(10)" class="hover:text-goldAccent transition text-xs font-medium" title="Forward 10s">
+                      +10s
+                    </button>
+
+                    <!-- Volume -->
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="toggleMute()" id="muteBtn" class="hover:text-goldAccent transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        </svg>
+                      </button>
+                      <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="1" class="video-scrubber w-16 hidden sm:block" />
+                    </div>
+
+                    <span class="font-mono text-xs text-white/80">
+                      <span id="currentTimeDisplay">0:00</span> / <span id="durationDisplay">0:00</span>
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <button onclick="toggleFullscreen()" class="hover:text-goldAccent transition" title="Fullscreen">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Metadata & Engagement -->
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span id="playerCategory" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emeraldDeep/10 text-emeraldDeep"></span>
+                <span id="playerTradition" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-goldAccent/15 text-amber-900"></span>
+                <span id="playerDate" class="text-xs text-mutedText ml-auto"></span>
+              </div>
+
+              <h2 id="playerTitle" class="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-3"></h2>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-emeraldDeep/10">
+                <div class="flex items-center gap-3">
+                  <div id="playerAvatar" class="w-10 h-10 rounded-full bg-emeraldDeep text-goldLight font-serif font-bold flex items-center justify-center text-sm"></div>
+                  <div>
+                    <p id="playerSpeaker" class="font-semibold text-sm text-charcoal"></p>
+                    <p id="playerViews" class="text-xs text-mutedText"></p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button onclick="likeCurrentVideo()" id="likeBtn" class="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-sand hover:bg-goldAccent/20 text-charcoal transition">
+                    <span>🙏</span>
+                    <span>Appreciate</span>
+                    <span id="playerLikes" class="font-semibold text-emeraldDeep">0</span>
+                  </button>
+                  <button onclick="toggleBookmarkCurrent()" id="playerSaveBtn" class="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-sand hover:bg-emeraldDeep/10 text-charcoal transition">
+                    <svg class="w-4 h-4 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                    </svg>
+                    <span id="playerSaveText">Save</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Description & Scripture Reference -->
+              <div class="mt-4 bg-ivory rounded-xl p-4 border border-emeraldDeep/10">
+                <p id="playerScripture" class="font-serif italic text-sm text-emeraldDeep mb-2 font-medium"></p>
+                <p id="playerDescription" class="text-sm text-charcoal/85 leading-relaxed whitespace-pre-line"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Peaceful Reflections & Notes -->
+          <div class="p-5 flex flex-col h-full bg-ivory/50">
+            <h3 class="font-serif font-bold text-base text-emeraldDeep mb-1">Community Reflections</h3>
+            <p class="text-xs text-mutedText mb-4">Share a thoughtful takeaway or prayer note.</p>
+
+            <form onsubmit="addReflection(event)" class="mb-4">
+              <textarea 
+                id="reflectionInput" 
+                rows="2" 
+                required
+                placeholder="Write a respectful reflection..."
+                class="w-full rounded-xl border border-emeraldDeep/15 bg-white p-3 text-sm focus:outline-none focus:border-goldAccent resize-none"
+              ></textarea>
+              <div class="flex justify-end mt-2">
+                <button type="submit" class="bg-emeraldDeep hover:bg-emeraldMid text-ivory text-xs font-semibold px-4 py-2 rounded-full transition">
+                  Post Reflection
+                </button>
+              </div>
+            </form>
+
+            <div id="reflectionsList" class="space-y-3 overflow-y-auto max-h-96 pr-1 flex-1">
+              <!-- Reflections populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Pills & Sort Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Category pills injected via JS -->
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="sortSelect" class="text-xs font-medium text-mutedText">Sort by:</label>
+        <select 
+          id="sortSelect" 
+          onchange="renderVideos()"
+          class="bg-white border border-emeraldDeep/15 rounded-full px-3.5 py-1.5 text-xs font-medium text-charcoal focus:outline-none focus:border-goldAccent"
+        >
+          <option value="newest">Newest Uploads</option>
+          <option value="popular">Most Viewed</option>
+          <option value="appreciated">Most Appreciated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Video Feed Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="feedHeading" class="font-serif text-xl font-bold text-emeraldDeep">Recent Sacred Recordings</h2>
+        <span id="resultCount" class="text-xs text-mutedText font-medium"></span>
+      </div>
+
+      <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Video Cards injected by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-emeraldDeep/10">
+        <div class="w-14 h-14 rounded-full bg-sand mx-auto flex items-center justify-center text-goldAccent mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-charcoal mb-1">No recordings found</h3>
+        <p class="text-sm text-mutedText mb-4">Try adjusting your search filter or upload a new spiritual video.</p>
+        <button onclick="resetFilters()" class="bg-emeraldDeep text-ivory text-xs font-semibold px-5 py-2.5 rounded-full">
+          Show All Recordings
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-emeraldDeep/10 bg-sand/50 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedText">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-emeraldDeep text-sm">NoorStream</span>
+        <span>•</span>
+        <span>A peaceful sanctuary for faith, wisdom & sacred audio-visual archives.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="openUploadModal()" class="hover:text-emeraldDeep font-medium">Upload Guidelines</button>
+        <span>Respectful Community Standard</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UPLOAD VIDEO MODAL -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-ivory w-full max-w-2xl rounded-2xl shadow-2xl border border-emeraldDeep/15 overflow-hidden my-8 animate-fadeIn">
+      <!-- Modal Header -->
+      <div class="bg-emeraldDeep text-ivory px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-lg font-bold">Upload Religious or Spiritual Video</h3>
+          <p class="text-xs text-ivory/75">Share a sermon, scripture study, devotional chant, or reflection.</p>
+        </div>
+        <button onclick="closeUploadModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-ivory transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="uploadForm" onsubmit="handleVideoUpload(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        
+        <!-- Drag & Drop File Zone -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-emeraldDeep mb-1.5">
+            1. Select Video File (MP4, WebM, MOV) or Use Sample Stream
+          </label>
+          <div 
+            id="dropZone"
+            onclick="document.getElementById('videoFileInput').click()"
+            class="border-2 border-dashed border-emeraldDeep/25 hover:border-goldAccent bg-sand/40 hover:bg-sand/70 rounded-xl p-6 text-center cursor-pointer transition"
+          >
+            <input type="file" id="videoFileInput" accept="video/*" class="hidden" onchange="handleFileSelect(event)" />
+            <div class="w-11 h-11 rounded-full bg-emeraldDeep/10 text-emeraldDeep mx-auto flex items-center justify-center mb-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <p id="selectedFileName" class="text-sm font-semibold text-charcoal">Click to choose a video from your device or drag & drop</p>
+            <p class="text-xs text-mutedText mt-1">Instant browser playback supported (or leave empty to attach a stream URL below)</p>
+          </div>
+        </div>
+
+        <!-- Optional Direct Video URL -->
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Or Direct Video Stream URL (Optional if file chosen)</label>
+          <input 
+            type="url" 
+            id="videoUrlInput" 
+            placeholder="https://example.com/sermon.mp4"
+            class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Title -->
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-charcoal mb-1">Video Title *</label>
+            <input 
+              type="text" 
+              id="titleInput" 
+              required
+              placeholder="e.g., Reflections on Patience & Gratitude in Daily Life"
+              class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+            />
+          </div>
+
+          <!-- Speaker / Channel -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Speaker / Scholar / Choir *</label>
+            <input 
+              type="text" 
+              id="speakerInput" 
+              required
+              placeholder="e.g., Imam Yusuf / Pastor Grace / Cantor David"
+              class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+            />
+          </div>
+
+          <!-- Category -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Category *</label>
+            <select 
+              id="categoryInput" 
+              class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+            >
+              <option value="Sermons & Khutbahs">Sermons & Khutbahs</option>
+              <option value="Scripture Recitation">Scripture Recitation</option>
+              <option value="Devotional Hymns & Nasheeds">Devotional Hymns & Nasheeds</option>
+              <option value="Faith & Philosophy">Faith & Philosophy</option>
+              <option value="Guided Prayer & Meditation">Guided Prayer & Meditation</option>
+            </select>
+          </div>
+
+          <!-- Tradition Tag -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Tradition / Context</label>
+            <input 
+              type="text" 
+              id="traditionInput" 
+              placeholder="e.g., Islamic, Christian, Interfaith, Contemplative"
+              class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+            />
+          </div>
+
+          <!-- Thumbnail Style -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Cover Art Theme or Image URL</label>
+            <select 
+              id="coverThemeInput" 
+              class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+            >
+              <option value="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=900&q=80">Golden Sunlight Sanctuary</option>
+              <option value="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80">Sacred Archways & Lanterns</option>
+              <option value="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=80">Open Scripture & Candlelight</option>
+              <option value="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80">Serene Dawn Horizon</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Scripture / Quote Highlight -->
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Featured Scripture Verse or Wisdom Quote (Optional)</label>
+          <input 
+            type="text" 
+            id="scriptureInput" 
+            placeholder="e.g., 'Verily, in the remembrance of God do hearts find rest.' (13:28)"
+            class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+          />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Teaching Notes & Description *</label>
+          <textarea 
+            id="descriptionInput" 
+            rows="3" 
+            required
+            placeholder="Summarize the key spiritual message, context, or timestamps..."
+            class="w-full rounded-xl border border-emeraldDeep/15 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-goldAccent"
+          ></textarea>
+        </div>
+
+        <!-- Submit Footer -->
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-emeraldDeep/10">
+          <button type="button" onclick="closeUploadModal()" class="px-4 py-2 rounded-full text-sm font-medium text-mutedText hover:text-charcoal">
+            Cancel
+          </button>
+          <button type="submit" class="bg-emeraldDeep hover:bg-emeraldMid text-ivory font-semibold text-sm px-6 py-2.5 rounded-full shadow-sm transition">
+            Publish Recording
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-emeraldDeep text-ivory px-5 py-3 rounded-xl shadow-xl border border-goldAccent/30 flex items-center gap-2.5 text-sm">
+    <span class="text-goldAccent">✦</span>
+    <span id="toastMessage">Video published to sanctuary!</span>
+  </div>
+
+  <script>
+    // --- Initial Curated Spiritual Video Dataset ---
+    const CATEGORIES = [
+      'All Recordings',
+      'Sermons & Khutbahs',
+      'Scripture Recitation',
+      'Devotional Hymns & Nasheeds',
+      'Faith & Philosophy',
+      'Guided Prayer & Meditation'
+    ];
+
+    // Reliable public domain MP4 streams for immediate demo playback
+    const SAMPLE_STREAMS = [
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4'
+    ];
+
+    let videos = [
+      {
+        id: 'vid-1',
+        title: 'Finding Inner Stillness in an Age of Noise',
+        speaker: 'Sheikh Tariq Al-Mansoor',
+        category: 'Sermons & Khutbahs',
+        tradition: 'Islamic Spirituality',
+        duration: '18:42',
+        views: 14200,
+        likes: 1280,
+        date: '2 days ago',
+        timestamp: Date.now() - 172800000,
+        thumbnail: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80',
+        videoUrl: SAMPLE_STREAMS[0],
+        scripture: '“Verily, in the remembrance of the Divine do hearts find rest.” — Quran 13:28',
+        description: 'A Friday reflection exploring how intentional silence, gratitude, and mindful prayer restore clarity to an overwhelmed soul.',
+        reflections: [
+          { author: 'Amina K.', text: 'SubhanAllah, the reminder about guarding our morning quiet time resonated deeply.', time: '3 hours ago' },
+          { author: 'Dawud R.', text: 'Thank you for sharing this clear and grounding message.', time: '1 day ago' }
+        ]
+      },
+      {
+        id: 'vid-2',
+        title: 'The Sermon on the Mount: Mercy & Peacemaking',
+        speaker: 'Rev. Hannah Lindqvist',
+        category: 'Faith & Philosophy',
+        tradition: 'Christian Contemplative',
+        duration: '24:15',
+        views: 9850,
+        likes: 940,
+        date: '5 days ago',
+        timestamp: Date.now() - 432000000,
+        thumbnail: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=900&q=80',
+        videoUrl: SAMPLE_STREAMS[1],
+        scripture: '“Blessed are the peacemakers, for they will be called children of God.” — Matthew 5:9',
+        description: 'An exposition on the Beatitudes as a practical blueprint for humility, reconciliation, and neighborly compassion.',
+        reflections: [
+          { author: 'Samuel T.', text: 'Peacemaking as an active verb rather than passive avoidance changed my perspective today.', time: '2 days ago' }
+        ]
+      },
+      {
+        id: 'vid-3',
+        title: 'Dawn Melodic Recitation & Contemplative Chant',
+        speaker: 'Ensemble Al-Fajr',
+        category: 'Devotional Hymns & Nasheeds',
+        tradition: 'Sacred Vocal',
+        duration: '12:08',
+        views: 21500,
+        likes: 2310,
+        date: '1 week ago',
+        timestamp: Date.now() - 604800000,
+        thumbnail: 'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80',
+        videoUrl: SAMPLE_STREAMS[2],
+        scripture: '“Sing praises with understanding and a tranquil heart.”',
+        description: 'Unaccompanied acoustic vocal harmonies recorded at daybreak to accompany morning meditation and prayer.',
+        reflections: [
+          { author: 'Layla M.', text: 'I listen to this every morning before sunrise. Pure peace.', time: '4 days ago' }
+        ]
+      },
+      {
+        id: 'vid-4',
+        title: 'Psalms of Comfort & Evening Gratitude Liturgy',
+        speaker: 'Cantor Miriam Shapiro',
+        category: 'Scripture Recitation',
+        tradition: 'Sacred Scripture',
+        duration: '15:30',
+        views: 7400,
+        likes: 690,
+        date: '2 weeks ago',
+        timestamp: Date.now() - 1209600000,
+        thumbnail: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=900&q=80',
+        videoUrl: SAMPLE_STREAMS[0],
+        scripture: '“The Lord is my shepherd; I shall not want. He restores my soul.” — Psalm 23',
+        description: 'Slow, reverent chanting of classic psalms with English translation subtitles for evening reflection.',
+        reflections: []
+      },
+      {
+        id: 'vid-5',
+        title: 'Guided Breath & Sacred Stillness Meditation',
+        speaker: 'Brother Thomas Merton Study Group',
+        category: 'Guided Prayer & Meditation',
+        tradition: 'Interfaith Contemplative',
+        duration: '10:00',
+        views: 11300,
+        likes: 1050,
+        date: '3 weeks ago',
+        timestamp: Date.now() - 1814400000,
+        thumbnail: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=900&q=80',
+        videoUrl: SAMPLE_STREAMS[1],
+        scripture: '“Be still, and know.”',
+        description: 'A 10-minute guided centering prayer practice designed to release anxiety and cultivate presence.',
+        reflections: []
+      },
+      {
+        id: 'vid-6',
+        title: 'Ethics of Generosity & Hidden Charity',
+        speaker: 'Ustadha Maryam Siddiqui',
+        category: 'Sermons & Khutbahs',
+        tradition: 'Islamic Ethics',
+        duration: '21:14',
+        views: 16900,
+        likes: 1740,
+        date: '1 month ago',
+        timestamp: Date.now() - 2592000000,
+        thumbnail: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80',
+        videoUrl: SAMPLE_STREAMS[2],
+        scripture: '“So that your left hand does not know what your right hand gives.”',
+        description: 'Exploring the spiritual beauty of sincere, unadvertised service to neighbors and strangers alike.',
+        reflections: []
+      }
+    ];
+
+    // State
+    let selectedCategory = 'All Recordings';
+    let searchQuery = '';
+    let showSavedOnly = false;
+    let savedVideoIds = new Set(['vid-1']);
+    let currentVideoId = null;
+    let uploadedFileObjectUrl = null;
+    let isTheaterExpanded = false;
+
+    // --- DOM Elements ---
+    const videoGrid = document.getElementById('videoGrid');
+    const categoryBar = document.getElementById('categoryBar');
+    const searchInput = document.getElementById('searchInput');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const mainVideo = document.getElementById('mainVideo');
+
+    // --- Initialization ---
+    function init() {
+      renderCategories();
+      updateSavedBadge();
+      renderVideos();
+      setupVideoPlayerEvents();
+      setupDragAndDrop();
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        mobileSearchInput.value = e.target.value;
+        renderVideos();
+      });
+
+      mobileSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        searchInput.value = e.target.value;
+        renderVideos();
+      });
+    }
+
+    // --- Categories ---
+    function renderCategories() {
+      categoryBar.innerHTML = CATEGORIES.map(cat => {
+        const isActive = selectedCategory === cat && !showSavedOnly;
+        return `
+          <button 
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              isActive 
+                ? 'bg-emeraldDeep text-ivory shadow-sm' 
+                : 'bg-white text-charcoal hover:bg-sand border border-emeraldDeep/10'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      showSavedOnly = false;
+      updateSavedFilterButtonUI();
+      renderCategories();
+      renderVideos();
+    }
+
+    function toggleSavedView() {
+      showSavedOnly = !showSavedOnly;
+      updateSavedFilterButtonUI();
+      renderCategories();
+      renderVideos();
+    }
+
+    function updateSavedFilterButtonUI() {
+      const btn = document.getElementById('savedFilterBtn');
+      if (showSavedOnly) {
+        btn.classList.add('bg-emeraldDeep', 'text-ivory');
+        btn.classList.remove('bg-sand/80', 'text-emeraldDeep');
+      } else {
+        btn.classList.remove('bg-emeraldDeep', 'text-ivory');
+        btn.classList.add('bg-sand/80', 'text-emeraldDeep');
+      }
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      selectedCategory = 'All Recordings';
+      searchQuery = '';
+      showSavedOnly = false;
+      searchInput.value = '';
+      mobileSearchInput.value = '';
+      updateSavedFilterButtonUI();
+      renderCategories();
+      renderVideos();
+    }
+
+    // --- Render Video Cards ---
+    function renderVideos() {
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let filtered = videos.filter(v => {
+        const matchesCategory = selectedCategory === 'All Recordings' || v.category === selectedCategory;
+        const matchesSaved = !showSavedOnly || savedVideoIds.has(v.id);
+        const matchesSearch = !searchQuery || 
+          v.title.toLowerCase().includes(searchQuery) ||
+          v.speaker.toLowerCase().includes(searchQuery) ||
+          v.category.toLowerCase().includes(searchQuery) ||
+          v.tradition.toLowerCase().includes(searchQuery) ||
+          v.description.toLowerCase().includes(searchQuery);
+
+        return matchesCategory && matchesSaved && matchesSearch;
+      });
+
+      // Sort
+      if (sortBy === 'popular') {
+        filtered.sort((a, b) => b.views - a.views);
+      } else if (sortBy === 'appreciated') {
+        filtered.sort((a, b) => b.likes - a.likes);
+      } else {
+        filtered.sort((a, b) => b.timestamp - a.timestamp);
+      }
+
+      // Headings
+      const headingEl = document.getElementById('feedHeading');
+      if (showSavedOnly) {
+        headingEl.textContent = 'Your Saved Sanctuary Recordings';
+      } else if (selectedCategory !== 'All Recordings') {
+        headingEl.textContent = selectedCategory;
+      } else {
+        headingEl.textContent = 'Recent Sacred Recordings';
+      }
+
+      document.getElementById('resultCount').textContent = `${filtered.length} recording${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        videoGrid.innerHTML = '';
+        document.getElementById('emptyState').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('emptyState').classList.add('hidden');
+
+      videoGrid.innerHTML = filtered.map(video => {
+        const isSaved = savedVideoIds.has(video.id);
+        const initials = video.speaker.split(' ').slice(0, 2).map(n => n[0]).join('');
+        const isNewUpload = video.isUserUpload;
+
+        return `
+          <article class="video-card bg-white rounded-2xl border border-emeraldDeep/10 overflow-hidden shadow-sm hover:shadow-md flex flex-col">
+            <!-- Thumbnail -->
+            <div onclick="openVideo('${video.id}')" class="relative aspect-video bg-emeraldDeep cursor-pointer group overflow-hidden">
+              <img 
+                src="${video.thumbnail}" 
+                alt="${escapeHtml(video.title)}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-95"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+              
+              <!-- Top Badges -->
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="bg-emeraldDeep/90 backdrop-blur-sm text-ivory text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-white/15">
+                  ${escapeHtml(video.category)}
+                </span>
+                ${isNewUpload ? `<span class="bg-goldAccent text-emeraldDeep text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Uploaded</span>` : ''}
+              </div>
+
+              <!-- Play Button Overlay -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200">
+                <div class="w-12 h-12 rounded-full bg-goldAccent text-emeraldDeep flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Duration Pill -->
+              <span class="absolute bottom-2.5 right-2.5 bg-black/80 text-white text-[11px] font-mono px-2 py-0.5 rounded">
+                ${video.duration}
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <h3 
+                    onclick="openVideo('${video.id}')"
+                    class="font-serif font-bold text-base text-charcoal hover:text-emeraldDeep cursor-pointer line-clamp-2 leading-snug"
+                  >
+                    ${escapeHtml(video.title)}
+                  </h3>
+                  <button 
+                    onclick="toggleBookmark('${video.id}', event)" 
+                    title="${isSaved ? 'Remove from Saved' : 'Save for Later'}"
+                    class="p-1.5 rounded-full hover:bg-sand transition shrink-0 ${isSaved ? 'text-goldAccent' : 'text-mutedText'}"
+                  >
+                    <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                    </svg>
+                  </button>
+                </div>
+
+                ${video.scripture ? `
+                  <p class="text-xs italic font-serif text-emeraldMid/90 line-clamp-1 mb-3">
+                    ${escapeHtml(video.scripture)}
+                  </p>
+                ` : ''}
+              </div>
+
+              <!-- Speaker & Stats Footer -->
+              <div class="pt-3 border-t border-emeraldDeep/10 flex items-center justify-between text-xs text-mutedText">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-7 h-7 rounded-full bg-sand text-emeraldDeep font-serif font-bold flex items-center justify-center text-[11px] shrink-0">
+                    ${initials}
+                  </div>
+                  <span class="font-medium text-charcoal truncate">${escapeHtml(video.speaker)}</span>
+                </div>
+                <div class="shrink-0 flex items-center gap-2 text-[11px]">
+                  <span>${formatViews(video.views)} views</span>
+                  <span>•</span>
+                  <span>${video.date}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // --- Video Player Logic ---
+    function openVideo(id) {
+      const video = videos.find(v => v.id === id);
+      if (!video) return;
+
+      currentVideoId = id;
+      video.views += 1;
+
+      const playerSection = document.getElementById('playerSection');
+      playerSection.classList.remove('hidden');
+
+      // Populate Metadata
+      document.getElementById('playerCategory').textContent = video.category;
+      document.getElementById('playerTradition').textContent = video.tradition || 'Spiritual';
+      document.getElementById('playerDate').textContent = `Published ${video.date}`;
+      document.getElementById('playerTitle').textContent = video.title;
+      document.getElementById('playerSpeaker').textContent = video.speaker;
+      document.getElementById('playerViews').textContent = `${video.views.toLocaleString()} views`;
+      document.getElementById('playerLikes').textContent = video.likes.toLocaleString();
+      document.getElementById('playerDescription').textContent = video.description;
+
+      const scriptureEl = document.getElementById('playerScripture');
+      if (video.scripture) {
+        scriptureEl.textContent = video.scripture;
+        scriptureEl.classList.remove('hidden');
+      } else {
+        scriptureEl.classList.add('hidden');
+      }
+
+      const initials = video.speaker.split(' ').slice(0, 2).map(n => n[0]).join('');
+      document.getElementById('playerAvatar').textContent = initials;
+
+      updatePlayerSaveButton();
+      renderReflections(video);
+
+      // Load Video Source
+      mainVideo.src = video.videoUrl;
+      mainVideo.load();
+      mainVideo.play().catch(() => {
+        updatePlayIcons(false);
+      });
+
+      playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      renderVideos();
+    }
+
+    function playFeatured() {
+      if (videos.length > 0) {
+        openVideo(videos[0].id);
+      }
+    }
+
+    function closePlayer() {
+      mainVideo.pause();
+      document.getElementById('playerSection').classList.add('hidden');
+      currentVideoId = null;
+    }
+
+    function toggleTheaterWidth() {
+      isTheaterExpanded = !isTheaterExpanded;
+      const primaryCol = document.getElementById('playerPrimaryCol');
+      const btn = document.getElementById('theaterToggleBtn');
+      if (isTheaterExpanded) {
+        primaryCol.classList.remove('lg:col-span-2');
+        primaryCol.classList.add('lg:col-span-3');
+        btn.textContent = 'Standard View';
+      } else {
+        primaryCol.classList.add('lg:col-span-2');
+        primaryCol.classList.remove('lg:col-span-3');
+        btn.textContent = 'Expand Theater';
+      }
+    }
+
+    // --- Custom HTML5 Video Controls ---
+    function setupVideoPlayerEvents() {
+      const scrubber = document.getElementById('videoScrubber');
+      const volumeSlider = document.getElementById('volumeSlider');
+
+      mainVideo.addEventListener('play', () => updatePlayIcons(true));
+      mainVideo.addEventListener('pause', () => updatePlayIcons(false));
+
+      mainVideo.addEventListener('loadedmetadata', () => {
+        document.getElementById('durationDisplay').textContent = formatTime(mainVideo.duration);
+      });
+
+      mainVideo.addEventListener('timeupdate', () => {
+        if (!isNaN(mainVideo.duration) && mainVideo.duration > 0) {
+          const pct = (mainVideo.currentTime / mainVideo.duration) * 100;
+          scrubber.value = pct;
+          document.getElementById('currentTimeDisplay').textContent = formatTime(mainVideo.currentTime);
+        }
+      });
+
+      scrubber.addEventListener('input', (e) => {
+        if (!isNaN(mainVideo.duration)) {
+          mainVideo.currentTime = (e.target.value / 100) * mainVideo.duration;
+        }
+      });
+
+      volumeSlider.addEventListener('input', (e) => {
+        mainVideo.volume = e.target.value;
+        mainVideo.muted = e.target.value == 0;
+      });
+    }
+
+    function togglePlayPause() {
+      if (mainVideo.paused) {
+        mainVideo.play();
+      } else {
+        mainVideo.pause();
+      }
+    }
+
+    function updatePlayIcons(isPlaying) {
+      const centerBtn = document.getElementById('centerPlayBtn');
+      const barIcon = document.getElementById('barPlayIcon');
+
+      if (isPlaying) {
+        centerBtn.classList.add('opacity-0', 'pointer-events-none');
+        barIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      } else {
+        centerBtn.classList.remove('opacity-0', 'pointer-events-none');
+        barIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    function skipSeconds(sec) {
+      if (!isNaN(mainVideo.duration)) {
+        mainVideo.currentTime = Math.max(0, Math.min(mainVideo.duration, mainVideo.currentTime + sec));
+      }
+    }
+
+    function toggleMute() {
+      mainVideo.muted = !mainVideo.muted;
+      document.getElementById('volumeSlider').value = mainVideo.muted ? 0 : mainVideo.volume;
+    }
+
+    function toggleFullscreen() {
+      const container = document.getElementById('videoContainer');
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // --- Likes, Bookmarks & Reflections ---
+    function likeCurrentVideo() {
+      if (!currentVideoId) return;
+      const video = videos.find(v => v.id === currentVideoId);
+      if (video) {
+        video.likes += 1;
+        document.getElementById('playerLikes').textContent = video.likes.toLocaleString();
+        showToast('Gratitude recorded for this teaching');
+      }
+    }
+
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      if (savedVideoIds.has(id)) {
+        savedVideoIds.delete(id);
+        showToast('Removed from Saved Sanctuary');
+      } else {
+        savedVideoIds.add(id);
+        showToast('Saved to your personal sanctuary');
+      }
+      updateSavedBadge();
+      updatePlayerSaveButton();
+      renderVideos();
+    }
+
+    function toggleBookmarkCurrent() {
+      if (currentVideoId) toggleBookmark(currentVideoId);
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = savedVideoIds.size;
+    }
+
+    function updatePlayerSaveButton() {
+      if (!currentVideoId) return;
+      const isSaved = savedVideoIds.has(currentVideoId);
+      document.getElementById('playerSaveText').textContent = isSaved ? 'Saved' : 'Save';
+    }
+
+    function renderReflections(video) {
+      const list = document.getElementById('reflectionsList');
+      if (!video.reflections || video.reflections.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-xs text-mutedText bg-white rounded-xl border border-emeraldDeep/10">
+            No reflections shared yet. Be the first to leave a thoughtful note.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = video.reflections.map(r => `
+        <div class="bg-white p-3.5 rounded-xl border border-emeraldDeep/10 shadow-2xs">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-xs text-emeraldDeep">${escapeHtml(r.author)}</span>
+            <span class="text-[11px] text-mutedText">${escapeHtml(r.time)}</span>
+          </div>
+          <p class="text-xs text-charcoal/90 leading-relaxed">${escapeHtml(r.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function addReflection(e) {
+      e.preventDefault();
+      if (!currentVideoId) return;
+      const input = document.getElementById('reflectionInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const video = videos.find(v => v.id === currentVideoId);
+      video.reflections.unshift({
+        author: 'Community Member',
+        text: text,
+        time: 'Just now'
+      });
+
+      input.value = '';
+      renderReflections(video);
+      showToast('Your reflection has been shared');
+    }
+
+    // --- Upload Modal & Local File Handling ---
+    function openUploadModal() {
+      const modal = document.getElementById('uploadModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      const modal = document.getElementById('uploadModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      assignSelectedVideoFile(file);
+    }
+
+    function assignSelectedVideoFile(file) {
+      if (uploadedFileObjectUrl) {
+        URL.revokeObjectURL(uploadedFileObjectUrl);
+      }
+      uploadedFileObjectUrl = URL.createObjectURL(file);
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+      document.getElementById('selectedFileName').innerHTML = `
+        <span class="text-emeraldDeep">✓ Selected: ${escapeHtml(file.name)}</span>
+        <span class="text-xs text-mutedText block font-normal mt-0.5">(${sizeMB} MB • Ready for instant playback)</span>
+      `;
+    }
+
+    function setupDragAndDrop() {
+      const dropZone = document.getElementById('dropZone');
+      ['dragenter', 'dragover'].forEach(evt => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('border-goldAccent', 'bg-sand');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('border-goldAccent', 'bg-sand');
+        });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('video/')) {
+          assignSelectedVideoFile(file);
+        } else {
+          showToast('Please drop a valid video file (MP4, WebM, MOV)');
+        }
+      });
+    }
+
+    function handleVideoUpload(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('titleInput').value.trim();
+      const speaker = document.getElementById('speakerInput').value.trim();
+      const category = document.getElementById('categoryInput').value;
+      const tradition = document.getElementById('traditionInput').value.trim() || 'Spiritual Reflection';
+      const thumbnail = document.getElementById('coverThemeInput').value;
+      const scripture = document.getElementById('scriptureInput').value.trim();
+      const description = document.getElementById('descriptionInput').value.trim();
+      const urlInput = document.getElementById('videoUrlInput').value.trim();
+
+      // Use uploaded local blob URL, or custom stream URL, or fallback sample stream
+      const finalVideoUrl = uploadedFileObjectUrl || urlInput || SAMPLE_STREAMS[0];
+
+      const newVideo = {
+        id: 'vid-' + Date.now(),
+        title,
+        speaker,
+        category,
+        tradition,
+        duration: uploadedFileObjectUrl ? 'Local Video' : '14:20',
+        views: 1,
+        likes: 1,
+        date: 'Just now',
+        timestamp: Date.now(),
+        thumbnail,
+        videoUrl: finalVideoUrl,
+        scripture,
+        description,
+        isUserUpload: true,
+        reflections: []
+      };
+
+      videos.unshift(newVideo);
+
+      // Reset Form State
+      document.getElementById('uploadForm').reset();
+      document.getElementById('selectedFileName').textContent = 'Click to choose a video from your device or drag & drop';
+      uploadedFileObjectUrl = null;
+
+      closeUploadModal();
+      resetFilters();
+      openVideo(newVideo.id);
+      showToast('Your sacred recording is now live!');
+    }
+
+    // --- Utilities ---
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function formatViews(num) {
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+      return num;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // Start app
+    init();
+  </script>
+</body>
+</html>
